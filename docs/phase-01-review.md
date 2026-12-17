@@ -109,7 +109,7 @@ Created 48 new files beyond the preserved Phase 00 baseline; modified 12 Phase 0
 Modified:
 
 - `.gitignore`
-- `AGENTS.md`
+- [Repository guidelines at the Phase 01 checkpoint](https://github.com/malpurearchit25/AI-Powered-Diabetes-Management-System/tree/c53ae897e49bf187c67e0c8f06ab8c5c3dd2cff4)
 - `README.md`
 - `docs/README.md`
 - `docs/api-contracts.md`

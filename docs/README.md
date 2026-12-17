@@ -1,26 +1,26 @@
-# Documentation index
+# Project documentation
 
-Status: Phase 00 design baseline plus Phase 01 engineering foundation. Only health/auth-boundary infrastructure and a minimal connectivity shell are implemented. No clinical functionality, validation, dataset access or deployment is implied.
+[Run the preview or connected demo](../README.md) · [Find a phase](PROJECT-GUIDE.md) · [Review the evidence](final-engineering-closure.md)
 
-## Read first
-- [Local development](local-development.md): prerequisites, setup, ports, configuration, checks and troubleshooting.
-- [Phase 01 review](phase-01-review.md): implementation evidence, outstanding blockers and Phase 02 gates.
-- [Repository overview](../README.md) and [agent instructions](../AGENTS.md): current state, workflow and invariant boundaries.
-- [Requirements](requirements.md): FR/NFR/SAFE identifiers, acceptance and roles.
-- [Architecture](architecture.md): five tiers, trust boundaries, orchestration and sequence diagrams.
-- [Roadmap](roadmap.md): authoritative 12 phases and approval gates.
-- [Phase 00 review](phase-00-review.md): validation evidence, unresolved decisions and readiness assessment.
+## Application
 
-## Design and research specifications
-- [Technology stack](technology-stack.md): selected/candidate tools, alternatives, costs and verification register.
-- [Data model](data-model.md): canonical entities, provenance, units and knowledge-time semantics.
-- [API contracts](api-contracts.md): proposed routes, schemas, errors and operation-specific gates.
-- [Datasets](datasets.md): research leads, acquisition/license gate and leakage risks.
-- [ML research plan](ml-research-plan.md): baselines, splits, metrics, uncertainty and model selection.
-- [Memory architecture](memory-architecture.md): graph/vector retrieval, temporal safety and update policies.
-- [Safety and privacy](safety-and-privacy.md): risk register, abstention, oversight and governance questions.
-- [Development standards](development-standards.md): coding/testing, migration, dependency, logging and PR practices.
-- [Architecture decision records](decisions/README.md): five high-level decisions and future ADR template.
+| Task | Guide |
+| --- | --- |
+| Start the connected workspace and sign in | [Demo walkthrough](final-demo-runbook.md) |
+| Verify dependencies, migrations and services | [Installation](final-installation-guide.md) and [test commands](../tests/README.md) |
+| Run the API and website separately | [Local development](local-development.md) and [database operations](database-operations.md) |
+| Find required models and external inputs | [Artifact inventory](final-artifact-inventory.md) |
+| Trace requirements to implementation | [Coverage and remaining work](final-requirements-traceability.md) |
 
-## Status vocabulary
-“Selected” records the baseline direction from the brief, not a compatible installed version. “Candidate” needs empirical evaluation. “Pending approval” is an unresolved proposal requiring review. “Verification required” identifies an unverified external assumption, source or term. “Eligible” is limited to a named research operation and never certifies clinical safety. Human approval to proceed to a phase is separate from approval of any clinical policy, dosage algorithm, real-data processing or deployment setting.
+## Design and research
+
+- **V2 design** · [Requirements](requirements-v2.md) · [Architecture](architecture-v2.md) · [Roadmap](roadmap-v2.md) · [Decisions](decisions/README.md)
+- **Patient records** · [Data model](data-model.md) · [Shared contracts](shared-contracts-v2.md) · [Generated types](../packages/shared-contracts/README.md)
+- **Experiments** · [Research protocols](../phases/research_qualification/README.md) · [Results and limitations](../phases/research_qualification/advanced/README.md) · [Dataset notes](datasets.md)
+- **Engineering** · [Contributing](../CONTRIBUTING.md) · [Development standards](development-standards.md) · [Safety and privacy](safety-and-privacy.md)
+
+## Earlier checkpoints
+
+The [original requirements](requirements.md), [architecture diagrams](architecture.md) and [roadmap](roadmap.md) explain the initial design. The [Phase 00](phase-00-review.md) and [Phase 01](phase-01-review.md) reviews describe the repository at those dates.
+
+Check the branch, date and commit before citing a result from the [delivery review](final-delivery/integration.md) or [pre-release audit](pre-release-audit/README.md). The [import record](REPOSITORY-PROVENANCE.md) identifies the commits preserved in this repository.

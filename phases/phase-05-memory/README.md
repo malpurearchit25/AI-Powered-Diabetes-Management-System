@@ -1,9 +1,19 @@
 # Phase 05: Personalized memory and retrieval
 
-Owner: Archit. Branch: `workstream/archit-phases-05-08`. This package retrieves
-patient-scoped historical evidence for later forecasting. It does not forecast,
-calculate insulin or provide clinical advice. Exact verification and limitations:
-`docs/phase-05-review.md`. Design decision: ADR 008.
+Archit maintains the historical retrieval module. It finds earlier meals and
+glucose responses within the authorized patient scope. Forecasting and
+insulin calculations are outside this module.
+
+[Design decision](../../docs/decisions/008-phase05-research-memory.md) · [Initial review](../../docs/phase-05-review.md) · [Integrated checks](../../docs/final-engineering-closure.md)
+
+## Contributing
+
+Follow the [project rules](../../CONTRIBUTING.md) and [phase ownership](../../docs/developer-ownership.md).
+Coordinate changes to shared contracts, authorization, consent, auditing,
+database migrations, dependencies, infrastructure and CI with the team.
+Reuse the existing meal and history contracts. Keep unknown portions, nutrients,
+context and treatment parameters explicit. Use only synthetic fixtures in tests.
+Report ranking quality, authorization and persistence separately from unit tests.
 
 ## Implemented path
 

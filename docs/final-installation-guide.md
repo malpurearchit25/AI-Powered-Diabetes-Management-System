@@ -1,7 +1,11 @@
 # Integrated candidate installation
 
+To run the interface, choose the [browser preview](../README.md#try-the-interface)
+or the [connected demo](../README.md#run-the-connected-demo). The commands below
+verify the installation and run service tests. They do not launch the interface.
+
 Use an isolated checkout, Python 3.12, uv 0.13.6, Node 24 and Docker with
-Linux containers. On macOS/Linux use your shell and on Windows PowerShell.
+Linux containers. On macOS/Linux use your shell and on Windows use PowerShell with `npm.cmd` in place of `npm`.
 The data tests require disposable services and authored fixtures.
 
 ```sh

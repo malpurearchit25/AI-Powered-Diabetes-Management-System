@@ -11,7 +11,7 @@
 
 ## Owner decisions and critical path
 
-Record dated V2 adoption and approval of the proposed ownership and phase gates. Separately resolve stale Phase 01 terminology in AGENTS.md without inferring permission from Git history. Approve recovery handling and the first slice explicitly before integration. Finalize snapshot retention/isolation, per-operation schemas, migration qualification and graph profile policy before enabling their use. The first integration path is recovery verification → disposable real-store qualification → closed-by-default synthetic memory candidate → exact-SHA review. Authorized Phase 03 work can continue on the delivered baseline. Manual Phase 04 and basic Phase 09 have their own scoped approval and testing gates.
+Record dated V2 adoption and approval of the proposed ownership and phase gates. Separately resolve stale Phase 01 terminology in the repository guidelines without inferring permission from Git history. Approve recovery handling and the first slice explicitly before integration. Finalize snapshot retention/isolation, per-operation schemas, migration qualification and graph profile policy before enabling their use. The first integration path is recovery verification → disposable real-store qualification → closed-by-default synthetic memory candidate → exact-SHA review. Authorized Phase 03 work can continue on the delivered baseline. Manual Phase 04 and basic Phase 09 have their own scoped approval and testing gates.
 
 ## Remaining blockers
 

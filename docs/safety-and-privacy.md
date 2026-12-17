@@ -1,6 +1,6 @@
 # Safety and privacy specification
 
-Status: Phase 00 research specification preserving existing [repository safety boundaries](../AGENTS.md). Controls below are planned verification obligations, not clinical validation, approved numeric policies, deployment settings, or regulatory compliance. Any later change to clinical safety policy or dosage logic requires explicit human approval; qualified clinical review is additionally required for clinical definitions/protocols.
+Status: Phase 00 research specification preserving existing [repository safety boundaries](../CONTRIBUTING.md#clinical-safety-boundaries). Controls below are planned verification obligations, not clinical validation, approved numeric policies, deployment settings, or regulatory compliance. Any later change to clinical safety policy or dosage logic requires explicit human approval; qualified clinical review is additionally required for clinical definitions/protocols.
 
 ## Intended use and invariant boundaries
 Research, simulation and authorized retrospective evaluation only. No autonomous insulin delivery, unvalidated patient-facing dosing instructions, LLM dosing authority, automatic clinical-parameter changes, or claim that dose clipping guarantees safety. Forecasting stays separate from restricted clinical research simulation. Any insulin-related estimate must be labeled investigational, state uncertainty/assumptions/missing data and require qualified clinician review. No dosage algorithm is specified here.

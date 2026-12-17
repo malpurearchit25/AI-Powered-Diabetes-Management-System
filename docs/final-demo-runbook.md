@@ -1,6 +1,9 @@
 # Academic application demonstration
 
-## Install and start on macOS
+For [Windows PowerShell instructions](../README.md#run-the-connected-demo) or a
+[browser preview without Docker](../README.md#try-the-interface), start at the repository home page.
+
+## Install and start on macOS or Linux
 
 Use the isolated integration checkout, Docker Desktop with Linux containers,
 Python 3.12, uv 0.13.6 and Node 24. From the repository root:

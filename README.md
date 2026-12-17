@@ -1,66 +1,61 @@
 # AI-Powered Diabetes Management System
 
-A Type 1 Diabetes academic research platform connecting meal recognition, confirmed nutrition, CGM history, insulin records, metabolic memory and experimental glucose forecasting.
+Explore how meals, recorded insulin injections and activity relate to glucose trends in Type 1 diabetes. The web app lets researchers correct meal entries, inspect gaps in continuous glucose monitor (CGM) readings and review experimental forecasts against the observations behind them.
 
-## Run the interactive demonstration
+[Project guide](docs/PROJECT-GUIDE.md) · [Demo walkthrough](docs/final-demo-runbook.md) · [Research results](phases/research_qualification/advanced/README.md) · [Test results on GitHub](https://github.com/malpurearchit25/AI-Powered-Diabetes-Management-System/actions/workflows/ci.yml)
 
-Install Python 3.12, uv 0.13.6, Node 24 and Docker with Linux containers. From the repository root in PowerShell:
+**Research use only.** Use fictional data in both demos. The app records insulin history. It does not recommend doses, deliver insulin or connect to a live glucose sensor.
+
+## Try the interface
+
+Use **Node.js 24**. Run these commands from the repository root in PowerShell. On macOS or Linux, replace `npm.cmd` with `npm`.
 
 ```powershell
+node --version
+npm.cmd ci
+npm.cmd run dev:web
+```
+
+Open [the browser preview](http://127.0.0.1:3000/research). Choose **Meals**, select **Synthetic steamed bowl**, enter **100** grams and click **Add component**. Confirm the mock meal and check **Timeline**. Refreshing clears the entries. The preview works without Python, Docker or credentials.
+
+## Run the connected demo
+
+Stop the preview with **Ctrl+C** first. Use **Python 3.12**, **uv 0.13.6**, **Node.js 24** and **Docker running Linux containers**. On a fresh checkout, install the web dependencies first with `npm.cmd ci` in PowerShell or `npm ci` on macOS or Linux.
+
+```powershell
+docker info --format '{{.OSType}}'
 uv sync --frozen --all-packages
-npm ci
 $env:T1D_DEMO_RESEARCH = '1'
 uv run --frozen --no-sync python scripts/academic_demo.py
 ```
 
-On macOS/Linux use `T1D_DEMO_RESEARCH=1 uv run --frozen --no-sync python scripts/academic_demo.py` for the last two lines.
+On macOS or Linux, replace the last two lines with `T1D_DEMO_RESEARCH=1 uv run --frozen --no-sync python scripts/academic_demo.py`.
 
-Open http://127.0.0.1:3000/research/milestone-d. The launcher prints temporary study, patient and role credentials. It provisions a disposable synthetic database and starts the API and web app. Keep the terminal running. Ctrl+C stops the session and discards disposable resources.
+1. Check that Docker reports `linux`. Wait for the launcher to print the workspace URL and temporary credentials.
+2. Open [the connected workspace](http://127.0.0.1:3000/research/milestone-d). Copy **Study UUID** and **Patient UUID**, then paste the **Submitter credential** into **Session credential**. Select **Open authorized workspace**.
+3. Try **Forecast research** while the initial readings are fresh. Review the input revisions and intervals. The demo can withhold a forecast when readings go stale.
+4. Press **Ctrl+C** in the terminal to stop the services and discard the synthetic study.
 
-The baseline demo supports manual food confirmation without external weights. Image inference needs an authorized ONNX candidate and manifest digest. See the [complete demo runbook](docs/final-demo-runbook.md) for alternate ports, authorized artifacts and the faculty walkthrough.
+Manual meal confirmation works out of the box. Image recognition requires an authorized ONNX model and a matching manifest digest. See [demo options and alternate ports](docs/final-demo-runbook.md).
 
-## Repository layout
+### If the page does not open
 
-| Path | Contents |
+| Symptom | What to check |
 | --- | --- |
-| `apps/web/` | Next.js application, timeline and evidence views |
-| `apps/api/` | FastAPI, canonical records, nutrition, authorization and research orchestration |
-| `services/vision/` | Image validation and controlled inference |
-| `packages/shared-contracts/` | Generated schemas and TypeScript contracts |
-| `phases/phase-05-memory/` | Meal episodes and structured, vector and graph retrieval |
-| `phases/phase-06-forecasting/` | Offline forecasting, features and uncertainty |
-| `phases/phase-07-personalization/` | Controlled patient-specific forecasting research |
-| `phases/phase-08-safety/` | Research eligibility and safety qualification |
-| `phases/research_qualification/` | Protocols, results, figures and manuscript draft |
-| `infrastructure/` | Migrations and local service configuration |
-| `scripts/` | Demo launcher, generators and disposable test runners |
-| `tests/` | Synthetic application, service and browser regressions |
-| `docs/` | Architecture, setup, reviews and acceptance evidence |
+| The browser shows a JSON error on port 8001 | That port serves the API. Open the web interface on port 3000. |
+| The connected page returns 404 | The preview leaves this page disabled. Stop the preview and start the connected demo. |
+| The launcher rejects Node | Check `node --version` in the launch terminal. The launcher requires version 24. |
+| Docker is unavailable | Use the browser preview. The connected demo provisions disposable database services. |
 
-## Start reading here
+## Explore the repository
 
-- [Phase guide and documentation index](docs/PROJECT-GUIDE.md)
-- [Integrated installation](docs/final-installation-guide.md)
-- [Current engineering scope and remaining gates](docs/final-engineering-closure.md)
-- [Research results](phases/research_qualification/advanced/README.md)
-- [V2 architecture](docs/architecture-v2.md)
-- [Import history and checkpoints](docs/REPOSITORY-PROVENANCE.md)
+| Area | Start here |
+| --- | --- |
+| Interface and API | [Next.js screens](apps/web/src/app/) · [FastAPI application](apps/api/src/t1d_api/) · [Shared contracts](packages/shared-contracts/) |
+| Meal analysis | [Food recognition](services/vision/) · [Nutrition](apps/api/src/t1d_api/nutrition/) · [Confirmed records](apps/api/src/t1d_api/milestone_d/) |
+| Metabolic research | [Memory](phases/phase-05-memory/) · [Forecasting](phases/phase-06-forecasting/) · [Personalization](phases/phase-07-personalization/) · [Safety](phases/phase-08-safety/) |
+| Experiments | [Protocols and results](phases/research_qualification/) · [Model card](phases/research_qualification/forecast/MODEL_CARD.md) · [Manuscript](phases/research_qualification/advanced/paper/MANUSCRIPT.md) |
+| Development | [Test commands](tests/) · [Migrations](infrastructure/migrations/) · [Scripts](scripts/) · [Contributing](CONTRIBUTING.md) |
+| Project records | [Documentation](docs/) · [Architecture](docs/architecture-v2.md) · [Remaining checks](docs/final-engineering-closure.md) · [Repository history](docs/REPOSITORY-PROVENANCE.md) |
 
-## Verify an installation
-
-```sh
-uv run --frozen --no-sync python scripts/export_contracts.py --check
-npm run lint
-npm run typecheck
-npm run test:web
-npm run build
-uv run --frozen --no-sync python scripts/run_memory_tests.py
-```
-
-The last command needs Docker and provisions disposable services. Previous qualification applies to the commits and environments named in each report. New GitHub Actions results apply to this repository's commits.
-
-## Research scope and attribution
-
-Forecasting and personalization remain investigational. Clinically validated insulin doses and treatment instructions are outside the qualified scope. Remaining acceptance, Windows browser and clinical validation requirements are documented in the engineering reports.
-
-Developed collaboratively by Prasanna and Archit. Original authorship is retained in Git history. Source datasets, credentials, private patient observations and restricted weights must stay outside Git. Model and dataset rights remain governed by their originating terms.
+Developed by Archit and Prasanna. Keep private records, credentials, restricted datasets and model weights outside Git. [Artifact requirements](docs/final-artifact-inventory.md) describe what the repository includes.

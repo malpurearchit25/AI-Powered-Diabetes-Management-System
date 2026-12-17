@@ -8,7 +8,7 @@ The owner approves the [five-tier modular architecture](../architecture-v2.md), 
 
 ## Governance and ownership
 
-The narrow AGENTS.md update replaces stale Phase 01-only authorization and names the V2 planning baseline. Historical V1 documents and ADRs remain preserved, and existing V1 contracts, safety restrictions and phase gates continue to apply. Current work is documentation adoption, protected recovery and read-only preparation. The owner also records the [developer ownership](../developer-ownership.md), retaining third-member assignments and leaving expanded CGM/insulin backend ownership subject to team confirmation.
+The update to the repository guidelines replaces stale Phase 01-only authorization and names the V2 planning baseline. Historical V1 documents and ADRs remain preserved, and existing V1 contracts, safety restrictions and phase gates continue to apply. Current work is documentation adoption, protected recovery and read-only preparation. The owner also records the [developer ownership](../developer-ownership.md), retaining third-member assignments and leaving expanded CGM/insulin backend ownership subject to team confirmation.
 
 ## Open implementation decisions
 

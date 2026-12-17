@@ -3,9 +3,9 @@
 Date: 2026-11-01. Status: **Documentation checks passed; ready for human review. Phase progression is not approved.** No clinical validation, dataset access, regulatory determination or phase progression is implied.
 
 ## Repository inspection and preservation
-Inspected current directory, Git status, tracked/untracked inventory, existing AGENTS.md, README, ignore rules, architecture, roadmap and ADR index before editing. Branch: `main`, tracking `origin/main`; initial worktree clean. Existing repository contained only documentation/configuration, plus a tracked macOS `.DS_Store` metadata file; no application code, model, database or dataset existed. No Git initialization, remote changes, commits, pushes or user-data deletion performed.
+Inspected current directory, Git status, tracked/untracked inventory, existing repository guidelines, README, ignore rules, architecture, roadmap and ADR index before editing. Branch: `main`, tracking `origin/main`; initial worktree clean. Existing repository contained only documentation/configuration, plus a tracked macOS `.DS_Store` metadata file; no application code, model, database or dataset existed. No Git initialization, remote changes, commits, pushes or user-data deletion performed.
 
-All seven original tracked paths remain, including the existing `.DS_Store`; the new ignore rule prevents future untracked macOS metadata from being added but does not untrack that file. README, architecture, roadmap and ADR index were examined and expanded under the explicit Phase 00 request. Original AGENTS.md instructions and existing ignore rules were retained verbatim with additions. The attached approved five-tier/12-phase scope replaces the provisional component list and ten-step roadmap; no past implementation is assumed.
+All seven original tracked paths remain, including the existing `.DS_Store`; the new ignore rule prevents future untracked macOS metadata from being added but does not untrack that file. README, architecture, roadmap and ADR index were examined and expanded under the explicit Phase 00 request. Original repository guidelines and existing ignore rules were retained verbatim with additions. The attached approved five-tier/12-phase scope replaces the provisional component list and ten-step roadmap; no past implementation is assumed.
 
 ## Completed documentary tasks
 - Requirement specification with 15 FR, 10 NFR and 10 SAFE IDs, priorities, acceptance criteria and intended phases.
@@ -19,7 +19,7 @@ All seven original tracked paths remain, including the existing `.DS_Store`; the
 These are specifications and plans. FR behavior, database schemas, endpoints, tests/CI, models and frontend are not implemented.
 
 ## File inventory
-Modified existing files (6): `AGENTS.md`, `README.md`, `.gitignore`, `docs/architecture.md`, `docs/roadmap.md`, `docs/decisions/README.md`.
+Modified existing files (6): the [original repository guidelines](https://github.com/malpurearchit25/AI-Powered-Diabetes-Management-System/tree/c53ae897e49bf187c67e0c8f06ab8c5c3dd2cff4), `README.md`, `.gitignore`, `docs/architecture.md`, `docs/roadmap.md`, `docs/decisions/README.md`.
 
 Created documentation (16): `docs/README.md`, `docs/requirements.md`, `docs/technology-stack.md`, `docs/data-model.md`, `docs/api-contracts.md`, `docs/datasets.md`, `docs/ml-research-plan.md`, `docs/memory-architecture.md`, `docs/safety-and-privacy.md`, `docs/development-standards.md`, this review, and five linked [ADRs](decisions/README.md).
 
@@ -38,10 +38,10 @@ Executed local checks:
 
 - `python3 /tmp/t1d_check_phase00.py` — **PASS**: 23 required files, 16 nonempty directory-marker paths, 21 Markdown documents, 70 resolving local links, five parseable JSON examples, 12 ordered phases, unique/contiguous FR=15/NFR=10/SAFE=10 IDs, all 13 entity sections, consistent tier names, and no application/data/model artifacts. Seven Mermaid blocks passed declaration/fence/delimiter checks. This temporary helper is not a committed/reusable project test suite.
 - `git diff --check` — **PASS**, no whitespace errors in tracked changes. The helper also reads all new Markdown files and checks fence balance.
-- `python3 -` with `git show HEAD:<path>` preservation assertions — **PASS**: original AGENTS.md and .gitignore are unchanged prefixes, and all seven original tracked files remain.
+- `python3 -` with `git show HEAD:<path>` preservation assertions — **PASS**: original repository guidelines and .gitignore are unchanged prefixes, and all seven original tracked files remain.
 - `python3 -` using `git check-ignore --quiet --no-index <path>` — **PASS**, 20 ignore/non-ignore cases covering environment secrets/templates, Node/Next.js output, dataset/model/experiment/log/local-database artifacts, documentation, source, manifests and lockfiles. This tests naming behavior and does not create or inspect actual sensitive files.
 - `git status --short` and `git diff --stat` — inspected; six tracked files modified, 33 new files, no tracked deletion. No staging, commits, pushes or remotes changed.
-- `rg -n 'TODO|TBD|placeholder|clinical.*validat|dose|available_at|authoritative' docs README.md AGENTS.md` — manual consistency review completed for claims, source authority, temporal semantics and safety restrictions; no unfinished filler found.
+- [Original consistency check](https://github.com/malpurearchit25/AI-Powered-Diabetes-Management-System/blob/c53ae897e49bf187c67e0c8f06ab8c5c3dd2cff4/docs/phase-00-review.md#L44) across documentation, README and repository guidelines — manual consistency review completed for claims, source authority, temporal semantics and safety restrictions; no unfinished filler found.
 
 Initial checker run flagged ER crow’s-foot `{` notation as an unmatched brace. This was a validator false positive; ER cardinality symbols were excluded from bracket balancing and the check reran successfully. Manual review also aligned CGM `source_event_ref` between data model and API.
 

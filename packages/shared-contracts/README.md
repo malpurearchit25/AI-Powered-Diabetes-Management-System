@@ -1,7 +1,15 @@
-# Phase 01 shared contracts
+# Shared API contracts
 
-Python models in `apps/api/src/t1d_api/contracts.py` are the source of truth. Run `uv run --package t1d-api python scripts/export_contracts.py` from the repository root to generate `schema.json` and `index.ts`; add `--check` to verify drift without writing. CI and pytest run the check. Health responses are tested against the same schemas; TypeScript uses the generated types and runtime-validates the health payload's literal status.
+The [exporter](../../scripts/export_contracts.py) selects Python models and generates [JSON Schema](schema.json) and [TypeScript types](index.ts) for the web application. The selection covers health and session responses, event receipts, vision, meal and profile revisions, memory snapshots, synthetic forecasts and personalization records.
 
-This small generator supports only the JSON Schema constructs used here and fails on unsupported nodes. It is not a general OpenAPI code generator. Future API expansion should replace it with a reviewed OpenAPI generation strategy when the contract scope warrants it. These files define health, errors and the fail-closed session boundary only; no clinical schemas exist.
+## After changing a contract
 
-Phase 02 adds generated CGMReceipt, MealReceipt and EventReceipt types/schemas. Existing health/error contracts remain. Exact clinical request/history schemas are Pydantic/OpenAPI; no frontend patient workflow consumes them yet. Run the exporter and --check after schema changes.
+Update the authoritative Python model first. If the web application needs a new type, include it in the exporter's model list. From the repository root, regenerate both files and verify them together.
+
+```sh
+uv run --frozen --no-sync python scripts/export_contracts.py
+uv run --frozen --no-sync python scripts/export_contracts.py --check
+npm run typecheck
+```
+
+Use only the `--check` command to verify an existing checkout without writing files. The exporter rejects unsupported schema constructs. Review the generated diff with the source model and [contract tests](../../tests/test_contracts.py).
